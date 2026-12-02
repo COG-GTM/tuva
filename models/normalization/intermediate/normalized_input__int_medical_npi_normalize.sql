@@ -37,6 +37,5 @@ left outer join {{ ref('terminology__provider') }} as rend_prov
 left outer join {{ ref('terminology__provider') }} as bill_prov
   on med.billing_npi = bill_prov.npi
 left outer join {{ ref('terminology__provider') }} as fac_prov
-  on med.facility_npi = fac_prov.npi
+  on case when med.claim_type = 'institutional' then med.facility_npi end = fac_prov.npi
   and fac_prov.entity_type_description = 'Organization'
-  and med.claim_type = 'institutional'
