@@ -89,17 +89,13 @@ select
     {{ tuva_metadata_columns }}
 from {{ ref('core__stg_clinical_lab_result') }} as labs
     left join {{ ref('terminology__loinc') }} as loinc
-        on labs.source_order_type = 'loinc'
-        and labs.source_order_code = loinc.loinc
+        on case when labs.source_order_type = 'loinc' then labs.source_order_code end = loinc.loinc
     left join {{ ref('terminology__snomed_ct') }} as snomed_ct
-        on labs.source_order_type = 'snomed-ct'
-        and labs.source_order_code = snomed_ct.snomed_ct
+        on case when labs.source_order_type = 'snomed-ct' then labs.source_order_code end = snomed_ct.snomed_ct
     left join {{ ref('terminology__loinc') }} as loinc_component
-        on labs.source_component_type = 'loinc'
-        and labs.source_component_code = loinc_component.loinc
+        on case when labs.source_component_type = 'loinc' then labs.source_component_code end = loinc_component.loinc
     left join {{ ref('terminology__snomed_ct') }} as snomed_ct_component
-        on labs.source_component_type = 'snomed-ct'
-        and labs.source_component_code = snomed_ct_component.snomed_ct
+        on case when labs.source_component_type = 'snomed-ct' then labs.source_component_code end = snomed_ct_component.snomed_ct
 
  {% else %}
 
@@ -183,17 +179,13 @@ select
     {{ tuva_metadata_columns }}
 from {{ ref('core__stg_clinical_lab_result') }} as labs
     left join {{ ref('terminology__loinc') }} as loinc
-        on labs.source_order_type = 'loinc'
-        and labs.source_order_code = loinc.loinc
+        on case when labs.source_order_type = 'loinc' then labs.source_order_code end = loinc.loinc
     left join {{ ref('terminology__snomed_ct') }} as snomed_ct
-        on labs.source_order_type = 'snomed-ct'
-        and labs.source_order_code = snomed_ct.snomed_ct
+        on case when labs.source_order_type = 'snomed-ct' then labs.source_order_code end = snomed_ct.snomed_ct
     left join {{ ref('terminology__loinc') }} as loinc_component
-        on labs.source_component_type = 'loinc'
-        and labs.source_component_code = loinc_component.loinc
+        on case when labs.source_component_type = 'loinc' then labs.source_component_code end = loinc_component.loinc
     left join {{ ref('terminology__snomed_ct') }} as snomed_ct_component
-        on labs.source_component_type = 'snomed-ct'
-        and labs.source_component_code = snomed_ct_component.snomed_ct
+        on case when labs.source_component_type = 'snomed-ct' then labs.source_component_code end = snomed_ct_component.snomed_ct
     left join {{ ref('custom_mapped') }} as custom_mapped_order
         on lower(labs.source_order_type) = lower(custom_mapped_order.source_code_type)
         and labs.source_order_code = custom_mapped_order.source_code

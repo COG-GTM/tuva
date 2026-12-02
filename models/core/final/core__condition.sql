@@ -80,14 +80,11 @@ select
 from
 all_conditions
 left join {{ ref('terminology__icd_10_cm') }} as icd10
-    on all_conditions.source_code_type = 'icd-10-cm'
-        and replace(all_conditions.source_code, '.', '') = icd10.icd_10_cm
+    on case when all_conditions.source_code_type = 'icd-10-cm' then replace(all_conditions.source_code, '.', '') end = icd10.icd_10_cm
 left join {{ ref('terminology__icd_9_cm') }} as icd9
-    on all_conditions.source_code_type = 'icd-9-cm'
-        and replace(all_conditions.source_code, '.', '') = icd9.icd_9_cm
+    on case when all_conditions.source_code_type = 'icd-9-cm' then replace(all_conditions.source_code, '.', '') end = icd9.icd_9_cm
 left join {{ ref('terminology__snomed_ct') }} as snomed_ct
-    on all_conditions.source_code_type = 'snomed-ct'
-        and all_conditions.source_code = snomed_ct.snomed_ct
+    on case when all_conditions.source_code_type = 'snomed-ct' then all_conditions.source_code end = snomed_ct.snomed_ct
 
 
 
@@ -143,14 +140,11 @@ select
 from
 all_conditions
 left join {{ ref('terminology__icd_10_cm') }} as icd10
-    on all_conditions.source_code_type = 'icd-10-cm'
-        and replace(all_conditions.source_code,'.','') = icd10.icd_10_cm
+    on case when all_conditions.source_code_type = 'icd-10-cm' then replace(all_conditions.source_code,'.','') end = icd10.icd_10_cm
 left join {{ ref('terminology__icd_9_cm') }} as icd9
-    on all_conditions.source_code_type = 'icd-9-cm'
-        and replace(all_conditions.source_code,'.','') = icd9.icd_9_cm
+    on case when all_conditions.source_code_type = 'icd-9-cm' then replace(all_conditions.source_code,'.','') end = icd9.icd_9_cm
 left join {{ ref('terminology__snomed_ct') }} as snomed_ct
-    on all_conditions.source_code_type = 'snomed-ct'
-        and all_conditions.source_code = snomed_ct.snomed_ct
+    on case when all_conditions.source_code_type = 'snomed-ct' then all_conditions.source_code end = snomed_ct.snomed_ct
 left join {{ ref('custom_mapped') }} as custom_mapped
     on  ( lower(all_conditions.source_code_type) = lower(custom_mapped.source_code_type)
         or ( all_conditions.source_code_type is null and custom_mapped.source_code_type is null)
