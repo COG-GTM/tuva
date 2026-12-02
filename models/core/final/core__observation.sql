@@ -80,26 +80,19 @@ select
     {{ tuva_metadata_columns }}
 from {{ ref('core__stg_clinical_observation') }} as obs
 left join {{ ref('terminology__icd_10_cm') }} as icd10cm
-    on obs.source_code_type = 'icd-10-cm'
-        and replace(obs.source_code, '.', '') = icd10cm.icd_10_cm
+    on case when obs.source_code_type = 'icd-10-cm' then replace(obs.source_code, '.', '') end = icd10cm.icd_10_cm
 left join {{ ref('terminology__icd_9_cm') }} as icd9cm
-    on obs.source_code_type = 'icd-9-cm'
-        and replace(obs.source_code, '.', '') = icd9cm.icd_9_cm
+    on case when obs.source_code_type = 'icd-9-cm' then replace(obs.source_code, '.', '') end = icd9cm.icd_9_cm
 left join {{ ref('terminology__icd_10_pcs') }} as icd10pcs
-    on obs.source_code_type = 'icd-10-pcs'
-        and obs.source_code = icd10pcs.icd_10_pcs
+    on case when obs.source_code_type = 'icd-10-pcs' then obs.source_code end = icd10pcs.icd_10_pcs
 left join {{ ref('terminology__icd_9_pcs') }} as icd9pcs
-    on obs.source_code_type = 'icd-9-pcs'
-        and replace(obs.source_code, '.', '') = icd9pcs.icd_9_pcs
+    on case when obs.source_code_type = 'icd-9-pcs' then replace(obs.source_code, '.', '') end = icd9pcs.icd_9_pcs
 left join {{ ref('terminology__hcpcs_level_2') }} as hcpcs
-    on obs.source_code_type = 'hcpcs'
-        and obs.source_code = hcpcs.hcpcs
+    on case when obs.source_code_type = 'hcpcs' then obs.source_code end = hcpcs.hcpcs
 left join {{ ref('terminology__snomed_ct') }} as snomed_ct
-    on obs.source_code_type = 'snomed-ct'
-        and obs.source_code = snomed_ct.snomed_ct
+    on case when obs.source_code_type = 'snomed-ct' then obs.source_code end = snomed_ct.snomed_ct
 left join {{ ref('terminology__loinc') }} as loinc
-    on obs.source_code_type = 'loinc'
-        and obs.source_code = loinc.loinc
+    on case when obs.source_code_type = 'loinc' then obs.source_code end = loinc.loinc
 left join {{ ref('terminology__observation_type') }} as ot
     on lower(obs.observation_type) = ot.observation_type
 
@@ -175,26 +168,19 @@ select
     {{ tuva_metadata_columns }}
 from {{ ref('core__stg_clinical_observation') }} as obs
 left join {{ ref('terminology__icd_10_cm') }} as icd10cm
-    on obs.source_code_type = 'icd-10-cm'
-        and replace(obs.source_code,'.','') = icd10cm.icd_10_cm
+    on case when obs.source_code_type = 'icd-10-cm' then replace(obs.source_code,'.','') end = icd10cm.icd_10_cm
 left join {{ ref('terminology__icd_9_cm') }} as icd9cm
-    on obs.source_code_type = 'icd-9-cm'
-        and replace(obs.source_code,'.','') = icd9cm.icd_9_cm
+    on case when obs.source_code_type = 'icd-9-cm' then replace(obs.source_code,'.','') end = icd9cm.icd_9_cm
 left join {{ ref('terminology__icd_10_pcs') }} as icd10pcs
-    on obs.source_code_type = 'icd-10-pcs'
-        and obs.source_code = icd10pcs.icd_10_pcs
+    on case when obs.source_code_type = 'icd-10-pcs' then obs.source_code end = icd10pcs.icd_10_pcs
 left join {{ ref('terminology__icd_9_pcs') }} as icd9pcs
-    on obs.source_code_type = 'icd-9-pcs'
-        and replace(obs.source_code,'.','') = icd9pcs.icd_9_pcs
+    on case when obs.source_code_type = 'icd-9-pcs' then replace(obs.source_code,'.','') end = icd9pcs.icd_9_pcs
 left join {{ ref('terminology__hcpcs_level_2') }} as hcpcs
-    on obs.source_code_type = 'hcpcs'
-        and obs.source_code = hcpcs.hcpcs
+    on case when obs.source_code_type = 'hcpcs' then obs.source_code end = hcpcs.hcpcs
 left join {{ ref('terminology__snomed_ct') }} as snomed_ct
-    on obs.source_code_type = 'snomed-ct'
-        and obs.source_code = snomed_ct.snomed_ct
+    on case when obs.source_code_type = 'snomed-ct' then obs.source_code end = snomed_ct.snomed_ct
 left join {{ ref('terminology__loinc') }} as loinc
-    on obs.source_code_type = 'loinc'
-        and obs.source_code = loinc.loinc
+    on case when obs.source_code_type = 'loinc' then obs.source_code end = loinc.loinc
 left join {{ ref('terminology__observation_type') }} as ot
     on lower(obs.observation_type) = ot.observation_type
 left join {{ ref('custom_mapped') }} as custom_mapped

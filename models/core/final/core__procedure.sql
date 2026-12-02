@@ -73,17 +73,13 @@ select
   {{ tuva_metadata_columns }}
 from all_procedures
 left join {{ ref('terminology__icd_10_pcs') }} as icd10
-    on all_procedures.source_code_type = 'icd-10-pcs'
-        and all_procedures.source_code = icd10.icd_10_pcs
+    on case when all_procedures.source_code_type = 'icd-10-pcs' then all_procedures.source_code end = icd10.icd_10_pcs
 left join {{ ref('terminology__icd_9_pcs') }} as icd9
-    on all_procedures.source_code_type = 'icd-9-pcs'
-        and all_procedures.source_code = icd9.icd_9_pcs
+    on case when all_procedures.source_code_type = 'icd-9-pcs' then all_procedures.source_code end = icd9.icd_9_pcs
 left join {{ ref('terminology__hcpcs_level_2') }} as hcpcs
-    on all_procedures.source_code_type = 'hcpcs'
-        and all_procedures.source_code = hcpcs.hcpcs
+    on case when all_procedures.source_code_type = 'hcpcs' then all_procedures.source_code end = hcpcs.hcpcs
 left join {{ ref('terminology__snomed_ct') }} as snomed_ct
-    on all_procedures.source_code_type = 'snomed-ct'
-        and all_procedures.source_code = snomed_ct.snomed_ct
+    on case when all_procedures.source_code_type = 'snomed-ct' then all_procedures.source_code end = snomed_ct.snomed_ct
 
 
 {% else %}
@@ -133,17 +129,13 @@ select
   {{ tuva_metadata_columns }}
 from all_procedures
 left join {{ ref('terminology__icd_10_pcs') }} as icd10
-    on all_procedures.source_code_type = 'icd-10-pcs'
-        and all_procedures.source_code = icd10.icd_10_pcs
+    on case when all_procedures.source_code_type = 'icd-10-pcs' then all_procedures.source_code end = icd10.icd_10_pcs
 left join {{ ref('terminology__icd_9_pcs') }} as icd9
-    on all_procedures.source_code_type = 'icd-9-pcs'
-        and all_procedures.source_code = icd9.icd_9_pcs
+    on case when all_procedures.source_code_type = 'icd-9-pcs' then all_procedures.source_code end = icd9.icd_9_pcs
 left join {{ ref('terminology__hcpcs_level_2') }} as hcpcs
-    on all_procedures.source_code_type = 'hcpcs'
-        and all_procedures.source_code = hcpcs.hcpcs
+    on case when all_procedures.source_code_type = 'hcpcs' then all_procedures.source_code end = hcpcs.hcpcs
 left join {{ ref('terminology__snomed_ct') }} as snomed_ct
-    on all_procedures.source_code_type = 'snomed-ct'
-        and all_procedures.source_code = snomed_ct.snomed_ct
+    on case when all_procedures.source_code_type = 'snomed-ct' then all_procedures.source_code end = snomed_ct.snomed_ct
 left join {{ ref('custom_mapped') }} as custom_mapped
     on ( lower(all_procedures.source_code_type) = lower(custom_mapped.source_code_type)
         or ( all_procedures.source_code_type is null and custom_mapped.source_code_type is null)
